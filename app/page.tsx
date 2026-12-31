@@ -1,6 +1,8 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Lenis from "lenis";
+
+const GITHUB_USER = "asmitbiswas";
 
 const tech = ["Next.js", "React", "JavaScript", "CSS", "Linux", "Git"];
 const projects = [
@@ -14,6 +16,15 @@ const journey = [
 ];
 
 export default function Home() {
+  const [total, setTotal] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch("/api/contributions")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => setTotal(d.total))
+      .catch(() => setTotal(null));
+  }, []);
+
   useEffect(() => {
     let lenis: Lenis | undefined;
     let frame = 0;
@@ -44,6 +55,7 @@ export default function Home() {
         <b>N</b>
         <a className="h" href="#about">About</a>
         <a className="h" href="#work">Work</a>
+        <a className="h" href="#graph">Graph</a>
         <a className="h" href="#journey">Experience</a>
         <a className="h" href="#skills">Capabilities</a>
         <a className="btn" href="#contact">Contact me</a>
@@ -61,31 +73,19 @@ export default function Home() {
 
       <main>
         <section id="about">
-          <div>
-            <h2>A young developer with big dreams.</h2>
-          </div>
-          <div>
-            <p>I’m Asmit, a developer, designer and creator based in India. I love building things for the web, learning new technologies, and exploring code, design and music.</p>
-          </div>
+          <div><h2>A young developer with big dreams.</h2></div>
+          <div><p>I’m Asmit, a developer, designer and creator based in India. I love building things for the web, learning new technologies, and exploring code, design and music.</p></div>
         </section>
 
         <section id="skills">
-          <div>
-            <h2>Tech stack</h2>
-            <p>Tools I work with.</p>
-          </div>
+          <div><h2>Tech stack</h2><p>Tools I work with.</p></div>
           <ul className="tech">
-            {tech.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
+            {tech.map((t) => <li key={t}>{t}</li>)}
           </ul>
         </section>
 
         <section id="work">
-          <div>
-            <h2>My projects</h2>
-            <p>Things I’ve built.</p>
-          </div>
+          <div><h2>My projects</h2><p>Things I’ve built.</p></div>
           <div className="cards">
             {projects.map(([name, text]) => (
               <article key={name}>
@@ -97,11 +97,20 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="journey">
+        <section id="graph">
+          <div><h2>Contributions</h2><p>My GitHub activity over the past year.</p></div>
           <div>
-            <h2>My journey</h2>
-            <p>Learning, building, growing.</p>
+            <p className="count">
+              <strong>{total ?? "621"}</strong> contributions in the last year
+            </p>
+            <div className="graph">
+              <img src={`https://ghchart.rshah.org/2f6b4a/${GITHUB_USER}`} alt="GitHub contribution graph" />
+            </div>
           </div>
+        </section>
+
+        <section id="journey">
+          <div><h2>My journey</h2><p>Learning, building, growing.</p></div>
           <div>
             <ul className="line">
               {journey.map(([year, title, text]) => (
@@ -117,20 +126,15 @@ export default function Home() {
         </section>
 
         <section id="contact">
-          <div>
-            <h2>Let’s build something together.</h2>
-            <p>Have a question or want to say hi?</p>
-          </div>
+          <div><h2>Let’s build something together.</h2><p>Have a question or want to say hi?</p></div>
           <div className="mail">
             <h3>Email me</h3>
-            <a href="mailto:asmitbiswas1@gmail.com">asmitbiswas1308@gmail.com</a>
+            <a href="mailto:asmitbiswas118@gmail.com">asmitbiswas118@gmail.com</a>
           </div>
         </section>
       </main>
 
-      <footer>
-        <strong>Asmit Biswas</strong>© 2026 Asmit Biswas
-      </footer>
+      <footer><strong>Asmit Biswas</strong>© 2026 Asmit Biswas</footer>
     </>
   );
 }
