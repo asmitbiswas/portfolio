@@ -123,7 +123,7 @@ export default function Home() {
           </div>
           <div className="mail">
             <h3>Email me</h3>
-            <a href="mailto:asmitbiswas118@gmail.com">asmitbiswas118@gmail.com</a>
+            <a href="mailto:asmitbiswas1@gmail.com">asmitbiswas1308@gmail.com</a>
           </div>
         </section>
       </main>
