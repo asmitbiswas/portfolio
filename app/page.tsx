@@ -132,7 +132,7 @@ export default function Home() {
           <div><h2>Let’s build something together.</h2><p>Have a question or want to say hi?</p></div>
           <div className="mail">
             <h3>Email me</h3>
-            <a href="mailto:asmitbiswas118@gmail.com">asmitbiswas118@gmail.com</a>
+            <a href="mailto:asmitbiswas1308@gmail.com">asmitbiswas1308@gmail.com</a>
           </div>
         </section>
       </main>
