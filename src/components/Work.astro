@@ -1,0 +1,42 @@
+---
+import { projects } from "../data/projects";
+---
+
+<section id="work" class="max-w-xl mx-auto px-4 mb-8 sm:mb-10">
+  <h2 class="text-base sm:text-lg font-semibold text-[#EDEDEE] mb-4 flex items-center gap-1.5">
+    <span>Projects</span>
+    <span class="text-[#F95720]" aria-hidden="true">♯</span>
+  </h2>
+
+  <div class="flex flex-col gap-3">
+    {
+      projects.map((project) => (
+        <article
+          data-reveal
+          class="rounded-xl border border-[#EDEDEE]/10 bg-[#110F10] hover:border-[#F95720]/35 p-4 transition-colors"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-semibold text-[#EDEDEE]">
+              {project.title}
+            </h3>
+            <span class="inline-flex items-center rounded-full border border-[#A59B53]/30 bg-[#A59B53]/10 px-2 py-0.5 text-[11px] font-medium text-[#A59B53] shrink-0">
+              {project.status}
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-[#BBB2A8] mt-1.5 leading-relaxed">
+            {project.summary}
+          </p>
+
+          <ul class="flex flex-wrap gap-1.5 mt-3" aria-label={`${project.title} tech stack`}>
+            {project.stack.map((tech) => (
+              <li class="text-[11px] px-2 py-0.5 rounded-md bg-[#181415] border border-[#EDEDEE]/8 text-[#BBB2A8]">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>

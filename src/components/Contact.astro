@@ -1,0 +1,76 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section id="contact" class="max-w-xl mx-auto px-4 mb-8 sm:mb-10">
+  <h2 class="text-base sm:text-lg font-semibold text-[#EDEDEE] mb-2 flex items-center gap-1.5">
+    <span>Get in Touch</span>
+    <span class="text-[#F95720]" aria-hidden="true">♯</span>
+  </h2>
+
+  <p class="text-xs sm:text-sm text-[#BBB2A8] leading-relaxed mb-4">
+    Drop me an email if you want to collaborate, build something cool, or just say hi.
+  </p>
+
+  <div class="flex flex-wrap items-center gap-2.5">
+    <a
+      href={`mailto:${profile.email}`}
+      class="inline-flex items-center rounded-full bg-[#F95720] hover:bg-[#ED1A09] text-[#090809] hover:text-[#EDEDEE] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors"
+    >
+      {profile.email}
+    </a>
+
+    <button
+      type="button"
+      id="copy-email-btn"
+      data-email={profile.email}
+      class="inline-flex items-center rounded-full border border-[#EDEDEE]/12 bg-[#110F10] hover:border-[#F95720]/40 px-4 py-2 text-xs sm:text-sm text-[#EDEDEE] transition-colors cursor-pointer"
+    >
+      <span id="copy-email-label" aria-live="polite">Copy email</span>
+    </button>
+  </div>
+</section>
+
+<script>
+  function setupCopyEmail() {
+    const button = document.getElementById("copy-email-btn");
+    const label = document.getElementById("copy-email-label");
+    if (!button || !label || button.dataset.bound === "true") return;
+
+    button.dataset.bound = "true";
+    let resetTimer: number | undefined;
+
+    button.addEventListener("click", async () => {
+      const email = button.dataset.email || "asmitbiswas1308@gmail.com";
+      let copied = false;
+
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      label.textContent = copied ? "Copied!" : email;
+      if (copied) {
+        label.classList.add("text-[#F95720]");
+      } else {
+        label.classList.remove("text-[#F95720]");
+      }
+
+      if (resetTimer !== undefined) {
+        window.clearTimeout(resetTimer);
+      }
+
+      resetTimer = window.setTimeout(() => {
+        label.textContent = "Copy email";
+        label.classList.remove("text-[#F95720]");
+      }, 2000);
+    });
+  }
+
+  setupCopyEmail();
+  document.addEventListener("astro:page-load", setupCopyEmail);
+</script>

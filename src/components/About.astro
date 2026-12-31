@@ -1,0 +1,82 @@
+---
+import { profile } from "../data/profile";
+import { techStack } from "../data/skills";
+---
+
+<section id="stack" class="max-w-xl mx-auto px-4 mb-8 sm:mb-10">
+  <div data-reveal>
+    <h2 class="text-base sm:text-lg font-semibold text-[#EDEDEE] mb-3.5 flex items-center gap-1.5">
+      <span>Tools &amp; Stack</span>
+      <span class="text-[#F95720]" aria-hidden="true">♯</span>
+    </h2>
+
+    <ul class="flex flex-wrap gap-2">
+      {
+        techStack.map((tool) => (
+          <li class="rounded-lg border border-[#EDEDEE]/10 bg-[#110F10] hover:border-[#F95720]/40 px-2.5 py-1.5 text-xs text-[#EDEDEE]/90 transition-colors">
+            {tool}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div data-reveal class="mt-8">
+    <h2 class="text-base sm:text-lg font-semibold text-[#EDEDEE] mb-3.5 flex items-center justify-between gap-2">
+      <span class="flex items-center gap-1.5">
+        <span>GitHub</span>
+        <span class="text-[#F95720]" aria-hidden="true">♯</span>
+      </span>
+      <span class="text-sm font-normal">
+        <span id="gh-total" class="text-[#EDEDEE] font-medium tabular-nums">
+          {profile.fallbackContributions}
+        </span>{" "}
+        <span class="text-xs text-[#7A726A]">contributions</span>
+      </span>
+    </h2>
+
+    <div class="rounded-xl border border-[#EDEDEE]/10 bg-[#110F10] p-3.5 overflow-x-auto">
+      <img
+        src={`https://ghchart.rshah.org/F95720/${profile.githubUser}`}
+        alt={`${profile.name} GitHub contribution graph`}
+        class="min-w-[520px] w-full h-auto opacity-90"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  async function loadGitHubContributions() {
+    const totalEl = document.getElementById("gh-total");
+    if (!totalEl || totalEl.dataset.ghLoaded === "true") return;
+    totalEl.dataset.ghLoaded = "true";
+
+    try {
+      const response = await fetch("/api/contributions.json");
+      if (!response.ok) return;
+
+      const payload: unknown = await response.json();
+      if (typeof payload !== "object" || payload === null) return;
+
+      const record = payload as Record<string, unknown>;
+      const liveCount =
+        typeof record.totalContributions === "number"
+          ? record.totalContributions
+          : typeof record.total === "number"
+            ? record.total
+            : typeof record.contributions === "number"
+              ? record.contributions
+              : null;
+
+      if (liveCount !== null && liveCount >= 0) {
+        totalEl.textContent = String(liveCount);
+      }
+    } catch {
+      // Keep fallback contribution count when offline or API is unavailable
+    }
+  }
+
+  loadGitHubContributions();
+  document.addEventListener("astro:page-load", loadGitHubContributions);
+</script>

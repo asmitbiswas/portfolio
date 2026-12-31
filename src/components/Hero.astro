@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import portraitImg from '../assets/asmit-portrait.jpg';
+import { profile } from '../data/profile';
+---
+
+<section id="top" class="max-w-xl mx-auto px-4 pt-20 sm:pt-24">
+  <div
+    data-hero-stagger
+    class="rounded-2xl border border-[#EDEDEE]/10 bg-[#110F10] bg-[radial-gradient(ellipse_80%_80%_at_80%_20%,rgba(249,87,32,0.28),rgba(161,8,6,0.12)_55%,#110F10_95%)] overflow-hidden relative h-28 sm:h-36 mb-6 flex items-end justify-between p-4"
+  >
+    <div
+      class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border border-[#EDEDEE]/15 shrink-0 bg-[#181415]"
+    >
+      <Image
+        src={portraitImg}
+        alt="Asmit Biswas"
+        class="w-full h-full object-cover object-top"
+      />
+    </div>
+
+    <span class="font-hand text-xl sm:text-2xl text-[#BBB2A8]/80 select-none">
+      Keep coding.
+    </span>
+  </div>
+
+  <div class="mb-8 sm:mb-10">
+    <h1
+      data-hero-stagger
+      class="text-lg sm:text-xl md:text-2xl font-medium tracking-tight mb-3 text-[#EDEDEE]"
+    >
+      Hey, I'm Asmit
+      <span
+        class="text-[#F95720] inline-block animate-pulse text-base sm:text-lg ml-1"
+        style="animation-duration:6s"
+        aria-hidden="true"
+      >(㇏(•̀ᢍ•́)ノ)</span>
+      <br />
+      <span class="text-sm text-[#BBB2A8] italic font-normal">
+        13 y/o developer &amp; designer who loves to build and ship things.
+      </span>
+    </h1>
+
+    <div
+      data-hero-stagger
+      class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] sm:text-xs text-[#BBB2A8]"
+    >
+      <span class="relative flex h-2 w-2" aria-hidden="true">
+        <span
+          class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F95720] opacity-75"
+        ></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#F95720]"></span>
+      </span>
+      <span>{profile.location}</span>
+      <span class="mx-1" aria-hidden="true">•</span>
+      <span>
+        currently <strong class="font-semibold text-[#F95720]">Open to new projects</strong>
+      </span>
+    </div>
+
+    <p
+      data-hero-stagger
+      class="text-sm text-[#BBB2A8] leading-relaxed max-w-xl mb-5 mt-3"
+    >
+      {profile.aboutBio}
+    </p>
+
+    <div data-hero-stagger class="flex flex-wrap items-center gap-2.5">
+      <a
+        href="https://github.com/asmitbiswas"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-full border border-[#EDEDEE]/10 bg-[#110F10] hover:border-[#EDEDEE]/25 hover:bg-[#181415] px-3.5 py-1.5 text-xs font-medium text-[#EDEDEE] transition-colors"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <span>GitHub</span>
+      </a>
+
+      <a
+        href="mailto:asmitbiswas1308@gmail.com"
+        class="inline-flex items-center gap-1.5 rounded-full border border-[#F95720]/30 bg-[#F95720]/10 hover:bg-[#F95720]/20 hover:border-[#F95720]/50 px-3.5 py-1.5 text-xs font-medium text-[#F95720] transition-colors"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+        <span>Email</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import { journey } from "../data/journey";
+---
+
+<section id="journey" class="max-w-xl mx-auto px-4 mb-8 sm:mb-10">
+  <h2 class="text-base sm:text-lg font-semibold text-[#EDEDEE] mb-4 flex items-center gap-1.5">
+    <span>Journey</span>
+    <span class="text-[#F95720]" aria-hidden="true">♯</span>
+  </h2>
+
+  <ol class="flex flex-col gap-4">
+    {
+      journey.map((entry) => (
+        <li
+          data-reveal
+          class:list={[
+            "border-l-2 pl-3.5 py-0.5",
+            entry.current ? "border-[#F95720]" : "border-[#EDEDEE]/12",
+          ]}
+        >
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+            <h3 class="text-sm font-medium text-[#EDEDEE]">{entry.role}</h3>
+            <span
+              class:list={[
+                "text-xs tabular-nums shrink-0",
+                entry.current ? "text-[#F95720]" : "text-[#7A726A]",
+              ]}
+            >
+              {entry.period}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#BBB2A8] mt-1">
+            {entry.description}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
