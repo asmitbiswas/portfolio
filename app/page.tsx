@@ -54,10 +54,10 @@ export default function Home() {
       <nav>
         <img src="/favicon.ico" alt="Logo" width={32} height={32} />
         <a className="h" href="#about">About</a>
+        <a className="h" href="#skills">Capabilities</a>
         <a className="h" href="#work">Work</a>
         <a className="h" href="#graph">Graph</a>
         <a className="h" href="#journey">Experience</a>
-        <a className="h" href="#skills">Capabilities</a>
         <a className="btn" href="#contact">Contact me</a>
       </nav>
 
