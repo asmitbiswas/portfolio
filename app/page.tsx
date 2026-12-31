@@ -52,7 +52,7 @@ export default function Home() {
   return (
     <>
       <nav>
-        <img src="/logo.svg" alt="Logo" width={32} height={32} />
+        <img src="/favicon.ico" alt="Logo" width={32} height={32} />
         <a className="h" href="#about">About</a>
         <a className="h" href="#work">Work</a>
         <a className="h" href="#graph">Graph</a>
@@ -104,7 +104,7 @@ export default function Home() {
           <div><h2>Contributions</h2><p>My GitHub activity over the past year.</p></div>
           <div>
             <p className="count">
-              <strong>{total ?? "..."}</strong> contributions in the last year
+              <strong>{total ?? "625"}</strong> contributions in the last year
             </p>
             <div className="graph">
               <img src={`https://ghchart.rshah.org/2f6b4a/${GITHUB_USER}`} alt="GitHub contribution graph" />
