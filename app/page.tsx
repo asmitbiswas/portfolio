@@ -6,8 +6,8 @@ const GITHUB_USER = "asmitbiswas";
 
 const tech = ["Next.js", "React", "JavaScript", "CSS", "Linux", "Git"];
 const projects = [
-  ["NEXUS", "A premium productivity platform for developers."],
-  ["DevVault", "A modern developer reference hub."],
+  ["NEXUS", "A premium productivity platform for developers (Under Construction)."],
+  ["DevVault", "A modern developer reference hub (Under Construction)."],
 ];
 const journey = [
   ["2025 to now", "Developer and designer", "Building real projects and improving every day."],
@@ -104,7 +104,7 @@ export default function Home() {
           <div><h2>Contributions</h2><p>My GitHub activity over the past year.</p></div>
           <div>
             <p className="count">
-              <strong>{total ?? "630"}</strong> contributions in the last year
+              <strong>{total ?? "632"}</strong> contributions in the last year
             </p>
             <div className="graph">
               <img src={`https://ghchart.rshah.org/2f6b4a/${GITHUB_USER}`} alt="GitHub contribution graph" />
