@@ -77,7 +77,7 @@ export default function Home() {
       <main>
         <section id="about">
           <div><h2>A young developer with big dreams.</h2></div>
-          <div><p>I’m Asmit, a developer, designer and creator based in India. I love building things for the web, learning new technologies, and exploring code, design and music.</p></div>
+          <div><p>I’m 13 yr old Asmit, a developer, designer and creator based in India. I love building things for the web, learning new technologies, and exploring code, design and music.</p></div>
         </section>
 
         <section id="skills">
