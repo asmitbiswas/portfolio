@@ -101,7 +101,7 @@ export default function Home() {
           <div><h2>Contributions</h2><p>My GitHub activity over the past year.</p></div>
           <div>
             <p className="count">
-              <strong>{total ?? "622"}</strong> contributions in the last year
+              <strong>{total ?? "623"}</strong> contributions in the last year
             </p>
             <div className="graph">
               <img src={`https://ghchart.rshah.org/2f6b4a/${GITHUB_USER}`} alt="GitHub contribution graph" />
@@ -129,7 +129,7 @@ export default function Home() {
           <div><h2>Let’s build something together.</h2><p>Have a question or want to say hi?</p></div>
           <div className="mail">
             <h3>Email me</h3>
-            <a href="mailto:asmitbiswas118@gmail.com">asmitbiswas118@gmail.com</a>
+            <a href="mailto:asmitbiswas118@gmail.com">asmitbiswas1308@gmail.com</a>
           </div>
         </section>
       </main>
