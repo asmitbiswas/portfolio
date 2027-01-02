@@ -3,6 +3,8 @@ export interface SkillItem {
   readonly category: 'Frontend' | 'Language' | 'Styling' | 'Tools';
   readonly color: string;
   readonly svg: string;
+  readonly docsUrl?: string;
+  readonly docsTitle?: string;
 }
 
 export const techStack: readonly SkillItem[] = [
