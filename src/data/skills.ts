@@ -67,6 +67,7 @@ export const techStack: readonly SkillItem[] = [
   {
     name: 'Linux',
     docsUrl: 'https://docs.kernel.org/',
+    docsTitle: 'Open Linux kernel official docs',
     category: 'Tools',
     color: 'currentColor',
     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7.5 10 2.5 2-2.5 2"/><path d="M12.5 14h4"/></svg>',
