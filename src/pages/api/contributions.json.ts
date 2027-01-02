@@ -1,12 +1,23 @@
 import type { APIRoute } from 'astro';
 import { profile } from '../../data/profile';
 
+const SESSION_YEAR = 2027;
+const FROM_DATE = `${SESSION_YEAR}-01-01T00:00:00Z`;
+const TO_DATE = `${SESSION_YEAR}-12-31T23:59:59Z`;
+
 const QUERY = `
-  query($login: String!) {
+  query($login: String!, $from: DateTime!, $to: DateTime!) {
     user(login: $login) {
-      contributionsCollection {
+      contributionsCollection(from: $from, to: $to) {
         contributionCalendar {
           totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+              contributionLevel
+            }
+          }
         }
       }
     }
@@ -19,9 +30,10 @@ export const GET: APIRoute = async () => {
   if (!token) {
     return new Response(
       JSON.stringify({
-        total: profile.fallbackContributions,
+        year: SESSION_YEAR,
+        total: null,
         hasToken: false,
-        source: 'fallback',
+        source: 'none',
       }),
       {
         status: 200,
@@ -40,18 +52,24 @@ export const GET: APIRoute = async () => {
       },
       body: JSON.stringify({
         query: QUERY,
-        variables: { login: profile.githubUser },
+        variables: {
+          login: profile.githubUser,
+          from: FROM_DATE,
+          to: TO_DATE,
+        },
       }),
     });
 
     const json = await res.json();
-    const total =
-      json?.data?.user?.contributionsCollection?.contributionCalendar
-        ?.totalContributions ?? profile.fallbackContributions;
+    const calendar = json?.data?.user?.contributionsCollection?.contributionCalendar;
+    const total = calendar?.totalContributions ?? null;
+    const weeks = calendar?.weeks ?? null;
 
     return new Response(
       JSON.stringify({
+        year: SESSION_YEAR,
         total,
+        weeks,
         status: res.status,
         hasToken: true,
         source: 'github',
@@ -64,9 +82,10 @@ export const GET: APIRoute = async () => {
   } catch {
     return new Response(
       JSON.stringify({
-        total: profile.fallbackContributions,
+        year: SESSION_YEAR,
+        total: null,
         hasToken: true,
-        source: 'fallback',
+        source: 'error',
       }),
       {
         status: 200,
