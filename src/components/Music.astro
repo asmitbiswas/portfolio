@@ -1,0 +1,65 @@
+---
+import { musicProfile } from '../data/music';
+
+const HARMONIC_BARS = [20, 38, 26, 56, 74, 44, 88, 60, 94, 48, 70, 34, 50, 24];
+---
+
+<section
+  id="music"
+  class="mx-auto max-w-3xl px-5 sm:px-6 py-10 sm:py-12 border-t border-[var(--border-subtle)]"
+>
+  <div class="flex items-center justify-between gap-4 mb-5">
+    <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
+      guitarist · composer · producer
+    </span>
+
+    <div class="flex items-end gap-[3px] h-4" aria-hidden="true">
+      {
+        HARMONIC_BARS.map((height) => (
+          <span
+            class="w-[2px] rounded-full bg-[var(--accent)] opacity-55"
+            style={`height: ${height}%;`}
+          />
+        ))
+      }
+    </div>
+  </div>
+
+  <h2 class="font-serif italic text-3xl sm:text-4xl leading-[1.12] tracking-tight text-[var(--text-primary)] max-w-2xl">
+    {musicProfile.headline}
+  </h2>
+
+  <p class="mt-4 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] max-w-2xl">
+    {musicProfile.intro}
+  </p>
+
+  <blockquote class="mt-5 border-l-2 border-[var(--accent)] pl-4 text-sm italic text-[var(--text-primary)]/90 max-w-xl">
+    {musicProfile.ambition}
+  </blockquote>
+
+  <p class="mt-5 font-mono text-xs leading-relaxed text-[var(--text-muted)]">
+    {musicProfile.tags.join(' · ')}
+  </p>
+
+  <ol class="mt-8 relative border-l border-[var(--border-subtle)] pl-5 space-y-6">
+    {
+      musicProfile.focuses.map((item) => (
+        <li class="relative">
+          <span
+            class="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-canvas)]"
+            aria-hidden="true"
+          />
+          <span class="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
+            {item.label}
+          </span>
+          <h3 class="mt-1 text-sm sm:text-base font-medium text-[var(--text-primary)]">
+            {item.title}
+          </h3>
+          <p class="mt-1 text-sm text-[var(--text-secondary)] leading-relaxed max-w-xl">
+            {item.detail}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
