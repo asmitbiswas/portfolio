@@ -7,6 +7,7 @@ export interface Profile {
   readonly email: string;
   readonly githubUser: string;
   readonly githubUrl: string;
+  readonly sessionYear: number;
   readonly fallbackContributions: number;
 }
 
@@ -20,5 +21,6 @@ export const profile: Profile = {
   email: "asmitbiswas1308@gmail.com",
   githubUser: "asmitbiswas",
   githubUrl: "https://github.com/asmitbiswas",
-  fallbackContributions: 634,
+  sessionYear: 2027,
+  fallbackContributions: 13,
 };
