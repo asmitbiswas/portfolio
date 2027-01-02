@@ -51,6 +51,7 @@ export const techStack: readonly SkillItem[] = [
   {
     name: 'Tailwind',
     docsUrl: 'https://tailwindcss.com/docs',
+    docsTitle: 'Open Tailwind CSS official docs',
     category: 'Styling',
     color: '#06B6D4',
     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 10c1-3 3.2-4 5.5-2.5 1.3.9 2 2 3.3 2.3 1.2.3 2.2-.2 2.7-1.3-1 3-3.2 4-5.5 2.5-1.3-.9-2-2-3.3-2.3-1.2-.3-2.2.2-2.7 1.3Z"/><path d="M4.5 16c1-3 3.2-4 5.5-2.5 1.3.9 2 2 3.3 2.3 1.2.3 2.2-.2 2.7-1.3-1 3-3.2 4-5.5 2.5-1.3-.9-2-2-3.3-2.3-1.2-.3-2.2.2-2.7 1.3Z"/></svg>',
