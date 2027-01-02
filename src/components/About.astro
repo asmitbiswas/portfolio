@@ -55,21 +55,37 @@ const initialTotal = initialData?.total ?? profile.fallbackContributions;
     <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
       {
         techStack.map((tool) => (
-          <li class="group flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)] px-3.5 py-2.5 transition-colors">
-            <span
-              class="inline-flex h-5 w-5 shrink-0 items-center justify-center"
-              style={`color: ${tool.color};`}
-              aria-hidden="true"
-              set:html={tool.svg}
-            />
-            <div class="min-w-0">
-              <span class="block text-sm font-medium text-[var(--text-primary)] truncate">
-                {tool.name}
+          <li>
+            <a
+              href={tool.docsUrl ?? '#stack'}
+              target={tool.docsUrl ? '_blank' : undefined}
+              rel={tool.docsUrl ? 'noopener noreferrer' : undefined}
+              title={tool.docsTitle ?? `${tool.name} documentation`}
+              class="group flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)] px-3.5 py-2.5 transition-colors"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span
+                  class="inline-flex h-5 w-5 shrink-0 items-center justify-center"
+                  style={`color: ${tool.color};`}
+                  aria-hidden="true"
+                  set:html={tool.svg}
+                />
+                <div class="min-w-0">
+                  <span class="block text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
+                    {tool.name}
+                  </span>
+                  <span class="block font-mono text-[10px] text-[var(--text-muted)]">
+                    {tool.category}
+                  </span>
+                </div>
+              </div>
+              <span
+                class="font-mono text-xs text-[var(--text-muted)] opacity-0 group-hover:opacity-100 group-hover:text-[var(--accent)] transition-opacity shrink-0"
+                aria-hidden="true"
+              >
+                ↗
               </span>
-              <span class="block font-mono text-[10px] text-[var(--text-muted)]">
-                {tool.category}
-              </span>
-            </div>
+            </a>
           </li>
         ))
       }
