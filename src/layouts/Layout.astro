@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = 'Asmit Biswas — Frontend Developer & UI/UX Designer',
-  description = 'Portfolio of Asmit Biswas, a 13-year-old frontend developer, UI/UX enthusiast, and creator based in India.',
+  title = 'Asmit Biswas — Developer & Designer',
+  description = 'Portfolio of Asmit Biswas, a 13-year-old frontend developer and designer based in India.',
 } = Astro.props;
 ---
 
@@ -19,21 +19,36 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#090809" />
+    <meta name="theme-color" content="#FAF9F6" />
     <title>{title}</title>
+
+    <script is:inline>
+      (function () {
+        function applyTheme() {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#111113' : '#FAF9F6');
+          }
+        }
+        applyTheme();
+        document.addEventListener('astro:after-swap', applyTheme);
+      })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
     <ClientRouter />
   </head>
-  <body
-    class="bg-[#090809] text-[#EDEDEE] font-sans antialiased selection:bg-[#F95720]/30 selection:text-[#EDEDEE]"
-  >
+  <body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased">
     <slot />
 
     <script>
@@ -81,7 +96,7 @@ const {
         }
 
         lenis = new Lenis({
-          lerp: 0.085,
+          lerp: 0.09,
           smoothWheel: true,
           anchors: true,
         });
@@ -97,13 +112,13 @@ const {
         if (heroElements.length > 0) {
           gsap.fromTo(
             heroElements,
-            { y: 20, opacity: 0 },
+            { y: 14, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.7,
-              stagger: 0.07,
-              ease: 'power3.out',
+              duration: 0.55,
+              stagger: 0.06,
+              ease: 'power2.out',
               clearProps: 'transform',
             }
           );
@@ -112,16 +127,16 @@ const {
         revealElements.forEach((element) => {
           gsap.fromTo(
             element,
-            { y: 24, opacity: 0 },
+            { y: 16, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.65,
-              ease: 'power3.out',
+              duration: 0.5,
+              ease: 'power2.out',
               clearProps: 'transform',
               scrollTrigger: {
                 trigger: element,
-                start: 'top 86%',
+                start: 'top 88%',
                 once: true,
               },
             }
