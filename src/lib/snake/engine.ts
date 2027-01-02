@@ -163,6 +163,7 @@ export function startBackgroundSnake(
   document.addEventListener('visibilitychange', onVisibilityChange);
 
   if (!prefersReducedMotion && !document.hidden) {
+    lastStepTime = performance.now() - config.stepMs;
     rafId = window.requestAnimationFrame(frame);
   }
 

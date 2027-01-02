@@ -44,6 +44,19 @@ import { profile } from '../data/profile';
         <span class="font-mono text-xs text-[var(--text-muted)]">
           {profile.location} · <span id="ist-clock">--:-- IST</span>
         </span>
+        <script is:inline>
+          (function () {
+            var el = document.getElementById('ist-clock');
+            if (el) {
+              el.textContent = new Intl.DateTimeFormat('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true,
+              }).format(new Date()) + ' IST';
+            }
+          })();
+        </script>
       </div>
 
       <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
