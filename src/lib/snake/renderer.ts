@@ -12,6 +12,12 @@ function drawRoundedRect(
   ctx.fill();
 }
 
+function edgeDepthAlpha(px: number, width: number): number {
+  const half = Math.max(1, width / 2);
+  const dist = Math.abs(px - half) / half;
+  return Math.min(1, Math.max(0.15, 0.2 + dist * 0.85));
+}
+
 export function renderSnakeFrame(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -34,6 +40,8 @@ export function renderSnakeFrame(
     for (let x = 0; x < cols; x++) {
       const k = `${x},${y}`;
       if (!food.has(k)) {
+        const cx = offsetX + x * step + config.cellSize / 2;
+        ctx.globalAlpha = edgeDepthAlpha(cx, width);
         drawRoundedRect(
           ctx,
           offsetX + x * step,
@@ -47,6 +55,8 @@ export function renderSnakeFrame(
 
   food.forEach((level, key) => {
     const [sx, sy] = key.split(',').map(Number);
+    const cx = offsetX + sx * step + config.cellSize / 2;
+    ctx.globalAlpha = edgeDepthAlpha(cx, width);
     ctx.fillStyle = theme.levels[Math.min(3, Math.max(0, level - 1))];
     drawRoundedRect(
       ctx,
@@ -64,9 +74,10 @@ export function renderSnakeFrame(
     const shrink = (1 - ratio) * 2.5;
     const size = Math.max(4, config.cellSize - shrink * 2);
     const pad = (config.cellSize - size) / 2;
+    const cx = offsetX + seg.x * step + config.cellSize / 2;
 
     ctx.fillStyle = i === 0 ? theme.snakeHead : theme.snakeBody;
-    ctx.globalAlpha = i === 0 ? 1 : 0.35 + ratio * 0.65;
+    ctx.globalAlpha = (i === 0 ? 1 : 0.35 + ratio * 0.65) * edgeDepthAlpha(cx, width);
     drawRoundedRect(
       ctx,
       offsetX + seg.x * step + pad,
