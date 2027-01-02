@@ -6,12 +6,4 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  image: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'ghchart.rshah.org',
-      },
-    ],
-  },
 });
