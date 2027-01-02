@@ -2,12 +2,12 @@ import type { Point, SnakeConfig } from './types';
 import { getSnakeTheme } from './theme';
 import { keyOf, seedContributions, spawnSingleContribution } from './grid';
 import { findNextStep } from './pathfinder';
-import { renderSnakeFrame } from './renderer';
+import { createStaticGridBuffer, renderSnakeFrame } from './renderer';
 
 const DEFAULT_CONFIG: SnakeConfig = {
   cellSize: 13,
   gap: 5,
-  stepMs: 115,
+  stepMs: 120,
   maxBodyLength: 18,
 };
 
@@ -15,7 +15,7 @@ export function startBackgroundSnake(
   canvas: HTMLCanvasElement,
   customConfig: Partial<SnakeConfig> = {}
 ): () => void {
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return () => {};
 
   const config: SnakeConfig = { ...DEFAULT_CONFIG, ...customConfig };
@@ -25,16 +25,47 @@ export function startBackgroundSnake(
 
   let width = 0;
   let height = 0;
+  let dpr = 1;
   let cols = 0;
   let rows = 0;
   let snake: Point[] = [];
   let food = new Map<string, number>();
+  let staticBuffer: HTMLCanvasElement | null = null;
   let rafId = 0;
+  let resizeTimer = 0;
   let lastStepTime = 0;
   let destroyed = false;
 
+  function rebuildStaticBuffer(): void {
+    staticBuffer = createStaticGridBuffer(
+      width,
+      height,
+      dpr,
+      cols,
+      rows,
+      config,
+      getSnakeTheme()
+    );
+  }
+
+  function draw(): void {
+    if (!staticBuffer) return;
+    renderSnakeFrame(
+      ctx!,
+      width,
+      height,
+      cols,
+      rows,
+      config,
+      getSnakeTheme(),
+      staticBuffer,
+      food,
+      snake
+    );
+  }
+
   function initBoard(): void {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
 
@@ -48,7 +79,7 @@ export function startBackgroundSnake(
     cols = Math.max(12, Math.floor(width / step));
     rows = Math.max(10, Math.floor(height / step));
 
-    const startX = Math.floor(cols / 4);
+    const startX = Math.floor(cols / 8);
     const startY = Math.floor(rows / 3);
     snake = [
       { x: startX, y: startY },
@@ -60,6 +91,7 @@ export function startBackgroundSnake(
 
     const occupied = new Set(snake.map(keyOf));
     food = seedContributions(cols, rows, occupied);
+    rebuildStaticBuffer();
   }
 
   function advanceSnake(): void {
@@ -81,64 +113,66 @@ export function startBackgroundSnake(
   }
 
   function frame(timestamp: number): void {
-    if (destroyed) return;
+    if (destroyed || document.hidden) return;
 
     if (timestamp - lastStepTime >= config.stepMs) {
       advanceSnake();
+      draw();
       lastStepTime = timestamp;
     }
-
-    renderSnakeFrame(
-      ctx!,
-      width,
-      height,
-      cols,
-      rows,
-      config,
-      getSnakeTheme(),
-      food,
-      snake
-    );
 
     rafId = window.requestAnimationFrame(frame);
   }
 
   function onResize(): void {
-    initBoard();
-    renderSnakeFrame(
-      ctx!,
-      width,
-      height,
-      cols,
-      rows,
-      config,
-      getSnakeTheme(),
-      food,
-      snake
-    );
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (destroyed) return;
+      initBoard();
+      draw();
+    }, 120);
   }
 
+  function onVisibilityChange(): void {
+    if (destroyed || prefersReducedMotion) return;
+    if (document.hidden) {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    } else if (!rafId) {
+      lastStepTime = performance.now();
+      rafId = window.requestAnimationFrame(frame);
+    }
+  }
+
+  const themeObserver = new MutationObserver(() => {
+    if (destroyed) return;
+    rebuildStaticBuffer();
+    draw();
+  });
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+
   initBoard();
-  renderSnakeFrame(
-    ctx,
-    width,
-    height,
-    cols,
-    rows,
-    config,
-    getSnakeTheme(),
-    food,
-    snake
-  );
+  draw();
 
   window.addEventListener('resize', onResize, { passive: true });
-  if (!prefersReducedMotion) {
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
+  if (!prefersReducedMotion && !document.hidden) {
     rafId = window.requestAnimationFrame(frame);
   }
 
   return () => {
     destroyed = true;
     if (rafId) window.cancelAnimationFrame(rafId);
+    if (resizeTimer) window.clearTimeout(resizeTimer);
     window.removeEventListener('resize', onResize);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    themeObserver.disconnect();
+    staticBuffer = null;
   };
 }

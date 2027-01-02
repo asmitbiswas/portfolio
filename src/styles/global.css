@@ -52,7 +52,6 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   body {
@@ -123,6 +122,8 @@
 }
 
 #bg-snake-canvas {
+  contain: strict;
+  will-change: transform;
   mask-image: linear-gradient(
     to right,
     #000 0%,

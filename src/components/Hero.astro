@@ -17,7 +17,11 @@ import { profile } from '../data/profile';
           src={portraitImg}
           alt={profile.name}
           id="portrait-img"
-          class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+          width={192}
+          height={192}
+          loading="eager"
+          fetchpriority="high"
+          class="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
         />
       </button>
 
