@@ -34,6 +34,7 @@ export const techStack: readonly SkillItem[] = [
   },
   {
     name: 'TypeScript',
+    docsUrl: 'https://www.typescriptlang.org/docs/',
     category: 'Language',
     color: '#3178C6',
     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 11.5h4M10.5 11.5v5.5"/><path d="M17.5 12.2c-.6-.5-1.4-.7-2.1-.5-.8.2-1.3.8-1.2 1.5.1.8.8 1.1 1.7 1.4.9.3 1.7.6 1.7 1.5 0 .9-.8 1.5-1.8 1.5-.8 0-1.5-.3-2-.8"/></svg>',
