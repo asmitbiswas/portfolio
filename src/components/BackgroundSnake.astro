@@ -4,30 +4,271 @@
   class="fixed inset-0 pointer-events-none z-0 opacity-25"
 ></canvas>
 
-<script>
-  import { startBackgroundSnake } from '../lib/snake/engine';
+<script is:inline>
+  (function () {
+    var canvas = document.getElementById('bg-snake-canvas');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    var ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
 
-  let stopSnake: (() => void) | null = null;
+    var CELL = 13;
+    var GAP = 5;
+    var STEP = CELL + GAP;
+    var STEP_MS = 120;
+    var MAX_BODY = 18;
+    var DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function mountBackgroundSnake() {
-    if (stopSnake) {
-      stopSnake();
-      stopSnake = null;
+    var LIGHT = {
+      empty: 'rgba(24, 24, 27, 0.035)',
+      levels: [
+        'rgba(37, 99, 235, 0.14)',
+        'rgba(37, 99, 235, 0.24)',
+        'rgba(37, 99, 235, 0.36)',
+        'rgba(37, 99, 235, 0.50)',
+      ],
+      head: 'rgba(37, 99, 235, 0.72)',
+      body: 'rgba(37, 99, 235, 0.42)',
+    };
+
+    var DARK = {
+      empty: 'rgba(244, 244, 245, 0.03)',
+      levels: [
+        'rgba(96, 165, 250, 0.12)',
+        'rgba(96, 165, 250, 0.22)',
+        'rgba(96, 165, 250, 0.34)',
+        'rgba(96, 165, 250, 0.48)',
+      ],
+      head: 'rgba(96, 165, 250, 0.70)',
+      body: 'rgba(96, 165, 250, 0.38)',
+    };
+
+    var width = 0, height = 0, dpr = 1, cols = 0, rows = 0;
+    var offsetX = 0, offsetY = 0;
+    var snake = [];
+    var food = new Map();
+    var staticBuf = null;
+    var rafId = 0;
+    var resizeTimer = 0;
+    var lastStep = 0;
+
+    function getTheme() {
+      return document.documentElement.dataset.theme === 'dark' ? DARK : LIGHT;
     }
-    const canvas = document.getElementById('bg-snake-canvas');
-    if (canvas instanceof HTMLCanvasElement) {
-      stopSnake = startBackgroundSnake(canvas);
-    }
-  }
 
-  function unmountBackgroundSnake() {
-    if (stopSnake) {
-      stopSnake();
-      stopSnake = null;
+    function inCenter(cx) {
+      var half = width / 2;
+      return cx > half - 340 && cx < half + 340;
     }
-  }
 
-  mountBackgroundSnake();
-  document.addEventListener('astro:page-load', mountBackgroundSnake);
-  document.addEventListener('astro:before-swap', unmountBackgroundSnake);
+    function roundCell(c, x, y, s, r) {
+      c.beginPath();
+      if (c.roundRect) {
+        c.roundRect(x, y, s, s, r);
+      } else {
+        c.rect(x, y, s, s);
+      }
+      c.fill();
+    }
+
+    function buildBuffer() {
+      var buf = document.createElement('canvas');
+      buf.width = Math.floor(width * dpr);
+      buf.height = Math.floor(height * dpr);
+      var bctx = buf.getContext('2d');
+      if (!bctx) return buf;
+
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bctx.fillStyle = getTheme().empty;
+      bctx.beginPath();
+      for (var x = 0; x < cols; x++) {
+        var px = offsetX + x * STEP;
+        if (inCenter(px + CELL / 2)) continue;
+        for (var y = 0; y < rows; y++) {
+          if (bctx.roundRect) {
+            bctx.roundRect(px, offsetY + y * STEP, CELL, CELL, 3);
+          } else {
+            bctx.rect(px, offsetY + y * STEP, CELL, CELL);
+          }
+        }
+      }
+      bctx.fill();
+      return buf;
+    }
+
+    function seedFood() {
+      food.clear();
+      var occ = new Set(snake.map(function (p) { return p.x + ',' + p.y; }));
+      var target = Math.max(12, Math.floor(cols * rows * 0.085));
+      var tries = 0;
+      while (food.size < target && tries < cols * rows * 3) {
+        tries++;
+        var x = Math.floor(Math.random() * cols);
+        var y = Math.floor(Math.random() * rows);
+        var k = x + ',' + y;
+        if (!occ.has(k) && !food.has(k)) {
+          food.set(k, Math.floor(Math.random() * 4) + 1);
+        }
+      }
+    }
+
+    function spawnOne(occ) {
+      for (var i = 0; i < 60; i++) {
+        var x = Math.floor(Math.random() * cols);
+        var y = Math.floor(Math.random() * rows);
+        var k = x + ',' + y;
+        if (!occ.has(k) && !food.has(k)) {
+          food.set(k, Math.floor(Math.random() * 4) + 1);
+          return;
+        }
+      }
+    }
+
+    function nextStep(head, bodySet) {
+      var q = [{ p: head, first: null }];
+      var seen = new Set([head.x + ',' + head.y]);
+      var exp = 0;
+      while (q.length > 0 && exp < 1200) {
+        var cur = q.shift();
+        exp++;
+        for (var i = 0; i < 4; i++) {
+          var nx = (cur.p.x + DIRS[i][0] + cols) % cols;
+          var ny = (cur.p.y + DIRS[i][1] + rows) % rows;
+          var k = nx + ',' + ny;
+          if (seen.has(k) || bodySet.has(k)) continue;
+          var pt = { x: nx, y: ny };
+          var first = cur.first || pt;
+          if (food.has(k)) return first;
+          seen.add(k);
+          q.push({ p: pt, first: first });
+        }
+      }
+      for (var j = 0; j < 4; j++) {
+        var cx = (head.x + DIRS[j][0] + cols) % cols;
+        var cy = (head.y + DIRS[j][1] + rows) % rows;
+        if (!bodySet.has(cx + ',' + cy)) return { x: cx, y: cy };
+      }
+      return { x: (head.x + 1) % cols, y: head.y };
+    }
+
+    function stepSnake() {
+      var bodySet = new Set();
+      for (var i = 0; i < snake.length - 1; i++) {
+        bodySet.add(snake[i].x + ',' + snake[i].y);
+      }
+      var next = nextStep(snake[0], bodySet);
+      snake.unshift(next);
+      var k = next.x + ',' + next.y;
+      if (food.has(k)) {
+        food.delete(k);
+        var occ = new Set(snake.map(function (p) { return p.x + ',' + p.y; }));
+        spawnOne(occ);
+        if (snake.length > MAX_BODY) snake.pop();
+      } else {
+        snake.pop();
+      }
+    }
+
+    function draw() {
+      if (!staticBuf) return;
+      var theme = getTheme();
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(staticBuf, 0, 0, width, height);
+
+      food.forEach(function (level, key) {
+        var parts = key.split(',');
+        var px = offsetX + Number(parts[0]) * STEP;
+        if (inCenter(px + CELL / 2)) return;
+        ctx.fillStyle = theme.levels[Math.min(3, Math.max(0, level - 1))];
+        roundCell(ctx, px, offsetY + Number(parts[1]) * STEP, CELL, 3);
+      });
+
+      var len = snake.length;
+      for (var i = len - 1; i >= 0; i--) {
+        var seg = snake[i];
+        var px = offsetX + seg.x * STEP;
+        if (inCenter(px + CELL / 2)) continue;
+        var ratio = 1 - i / Math.max(1, len);
+        var shrink = (1 - ratio) * 2.5;
+        var size = Math.max(4, CELL - shrink * 2);
+        var pad = (CELL - size) / 2;
+        ctx.fillStyle = i === 0 ? theme.head : theme.body;
+        ctx.globalAlpha = i === 0 ? 1 : 0.35 + ratio * 0.65;
+        roundCell(ctx, px + pad, offsetY + seg.y * STEP + pad, size, i === 0 ? 4 : 3);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function init() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      cols = Math.max(12, Math.floor(width / STEP));
+      rows = Math.max(10, Math.floor(height / STEP));
+      offsetX = Math.floor((width - cols * STEP + GAP) / 2);
+      offsetY = Math.floor((height - rows * STEP + GAP) / 2);
+
+      var sx = Math.floor(cols / 8);
+      var sy = Math.floor(rows / 3);
+      snake = [];
+      for (var i = 0; i < 5; i++) {
+        snake.push({ x: (sx - i + cols) % cols, y: sy });
+      }
+      seedFood();
+      staticBuf = buildBuffer();
+    }
+
+    function loop(ts) {
+      if (document.hidden) return;
+      if (ts - lastStep >= STEP_MS) {
+        stepSnake();
+        draw();
+        lastStep = ts;
+      }
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    init();
+    draw();
+
+    if (!reducedMotion && !document.hidden) {
+      lastStep = performance.now() - STEP_MS;
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', function () {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        init();
+        draw();
+      }, 120);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (reducedMotion) return;
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!rafId) {
+        lastStep = performance.now();
+        rafId = window.requestAnimationFrame(loop);
+      }
+    });
+
+    new MutationObserver(function () {
+      staticBuf = buildBuffer();
+      draw();
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  })();
 </script>
