@@ -9,9 +9,9 @@
 
 :root,
 [data-theme="light"] {
-  --bg-canvas: #FAF9F6;
-  --bg-surface: #F3F1EC;
-  --bg-surface-hover: #EAE6DF;
+  --bg-canvas: #F7F7F2;
+  --bg-surface: #EFEFE8;
+  --bg-surface-hover: #E6E6DD;
   --text-primary: #18181B;
   --text-secondary: #52525B;
   --text-muted: #71717A;
