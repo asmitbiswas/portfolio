@@ -19,6 +19,7 @@ export const techStack: readonly SkillItem[] = [
   {
     name: 'React',
     docsUrl: 'https://react.dev/learn',
+    docsTitle: 'Open React official docs',
     category: 'Frontend',
     color: '#0EA5E9',
     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg>',
