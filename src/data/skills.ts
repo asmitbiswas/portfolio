@@ -74,6 +74,7 @@ export const techStack: readonly SkillItem[] = [
   },
   {
     name: 'Git',
+    docsUrl: 'https://git-scm.com/doc',
     category: 'Tools',
     color: '#F05032',
     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8"/><path d="M7 8c0 3 2 4 8 4"/></svg>',
