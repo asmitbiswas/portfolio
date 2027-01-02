@@ -1,0 +1,39 @@
+---
+import { notes } from '../data/notes';
+---
+
+<section id="notes" class="mx-auto max-w-3xl px-5 sm:px-6 py-10 sm:py-12 border-t border-[var(--border-subtle)]">
+  <div data-reveal class="flex items-baseline justify-between gap-4 mb-6">
+    <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+      Notes
+    </h2>
+    <span class="font-mono text-xs text-[var(--text-muted)]">
+      short thoughts
+    </span>
+  </div>
+
+  <div class="flex flex-col divide-y divide-[var(--border-subtle)]">
+    {
+      notes.map((note, index) => (
+        <details
+          data-reveal
+          open={index === 0}
+          class="group py-4 first:pt-0 last:pb-0"
+        >
+          <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 text-left [&::-webkit-details-marker]:hidden">
+            <span class="text-sm sm:text-base font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+              {note.title}
+            </span>
+            <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">
+              {note.date}
+            </span>
+          </summary>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] max-w-2xl">
+            {note.body}
+          </p>
+        </details>
+      ))
+    }
+  </div>
+</section>
