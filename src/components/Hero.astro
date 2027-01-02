@@ -1,65 +1,139 @@
 ---
+import { Image } from 'astro:assets';
+import portraitImg from '../assets/asmit-portrait.jpg';
 import { profile } from '../data/profile';
 ---
 
-<section
-  id="top"
-  class="relative min-h-[88svh] flex items-center overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28"
->
-  <div class="pointer-events-none absolute inset-0 hero-grid" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute inset-0 hero-glow" aria-hidden="true"></div>
-
-  <div class="relative z-10 mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-12">
-    <div
-      data-hero-stagger
-      class="inline-flex items-center gap-2.5 rounded-full border border-[#F95720]/25 bg-[#110F10]/85 px-3.5 py-1.5 text-xs text-[#BBB2A8] mb-8"
-    >
-      <span class="relative flex h-2 w-2" aria-hidden="true">
-        <span
-          class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F95720] opacity-75"
-        ></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#F95720]"></span>
-      </span>
-      <span class="text-[#EDEDEE] font-medium">{profile.availability}</span>
-      <span class="text-[#7A726A]" aria-hidden="true">/</span>
-      <span>{profile.location}</span>
+<section id="top" class="mx-auto max-w-3xl px-5 sm:px-6 pt-10 sm:pt-14 pb-12 sm:pb-16">
+  <div data-hero-stagger class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+    <div class="h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <Image
+        src={portraitImg}
+        alt={profile.name}
+        class="h-full w-full object-cover object-top"
+      />
     </div>
 
-    <h1
-      data-hero-stagger
-      class="text-[clamp(2.75rem,7.2vw,5.75rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-[#EDEDEE] max-w-4xl"
-    >
-      Crafting clean,
-      <br />
-      thoughtful{' '}
-      <span class="bg-[linear-gradient(110deg,#EDEDEE_15%,#F95720_70%,#ED1A09_100%)] bg-clip-text text-transparent">
-        web products.
-      </span>
-    </h1>
+    <div>
+      <div class="flex flex-wrap items-center gap-2.5 mb-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-bg)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--status-text)]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--status-dot)]" aria-hidden="true"></span>
+          {profile.availability}
+        </span>
 
-    <p
-      data-hero-stagger
-      class="mt-6 max-w-xl text-base sm:text-lg text-[#BBB2A8] leading-relaxed"
-    >
-      I’m {profile.name}, a {profile.age}-year-old frontend developer and UI/UX
-      enthusiast building fast, minimal interfaces for the modern web.
-    </p>
+        <span class="font-mono text-xs text-[var(--text-muted)]">
+          {profile.location} · <span id="ist-clock">--:-- IST</span>
+        </span>
+      </div>
 
-    <div data-hero-stagger class="mt-9 flex flex-wrap items-center gap-3.5">
-      <a
-        href="#work"
-        class="inline-flex items-center gap-2 rounded-full bg-[#F95720] hover:bg-[#ED1A09] text-[#090809] hover:text-[#EDEDEE] px-6 py-3 text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-      >
-        <span>View Work</span>
-        <span aria-hidden="true">↓</span>
-      </a>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
+        Hey, I’m{' '}
+        <span class="font-serif italic font-normal text-[var(--accent)]">
+          {profile.name}
+        </span>
+      </h1>
 
-      <a
-        href="#contact"
-        class="inline-flex items-center gap-2 rounded-full border border-[#EDEDEE]/12 bg-[#110F10]/80 hover:border-[#EDEDEE]/28 hover:bg-[#181415] text-[#EDEDEE] px-6 py-3 text-sm font-medium transition-all duration-200"
-      >
-        <span>Let's Chat</span>
-      </a>
+      <p class="mt-1 text-sm sm:text-base text-[var(--text-secondary)]">
+        {profile.age} y/o frontend developer &amp; UI/UX enthusiast building clean web things.
+      </p>
     </div>
   </div>
+
+  <p
+    data-hero-stagger
+    class="mt-6 text-base leading-relaxed text-[var(--text-secondary)] max-w-2xl"
+  >
+    {profile.aboutBio}
+  </p>
+
+  <div data-hero-stagger class="mt-6 flex flex-wrap items-center gap-3">
+    <a
+      href={profile.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:opacity-85 px-4 py-2 text-sm font-medium transition-opacity"
+    >
+      <span>GitHub</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <a
+      href={`mailto:${profile.email}`}
+      class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-primary)] px-4 py-2 text-sm font-medium transition-colors"
+    >
+      <span>Email me</span>
+    </a>
+
+    <button
+      type="button"
+      id="hero-copy-email"
+      data-email={profile.email}
+      class="inline-flex items-center rounded-lg border border-transparent hover:border-[var(--border-subtle)] px-3 py-2 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+    >
+      <span id="hero-copy-label" aria-live="polite">copy {profile.email}</span>
+    </button>
+  </div>
 </section>
+
+<script>
+  function startIstClock() {
+    const el = document.getElementById('ist-clock');
+    if (!el) return;
+
+    const update = () => {
+      const now = new Date();
+      const formatted = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      }).format(now);
+      el.textContent = `${formatted} IST`;
+    };
+
+    update();
+    if (el.dataset.timerRunning !== 'true') {
+      el.dataset.timerRunning = 'true';
+      window.setInterval(update, 30000);
+    }
+  }
+
+  function setupHeroCopy() {
+    const btn = document.getElementById('hero-copy-email');
+    const label = document.getElementById('hero-copy-label');
+    if (!btn || !label || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.email || 'asmitbiswas1308@gmail.com';
+      let copied = false;
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      label.textContent = copied ? 'copied to clipboard!' : email;
+      if (copied) {
+        label.classList.add('text-[var(--accent)]');
+      }
+
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = `copy ${email}`;
+        label.classList.remove('text-[var(--accent)]');
+      }, 2000);
+    });
+  }
+
+  startIstClock();
+  setupHeroCopy();
+  document.addEventListener('astro:page-load', () => {
+    startIstClock();
+    setupHeroCopy();
+  });
+</script>
