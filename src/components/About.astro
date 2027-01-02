@@ -5,15 +5,33 @@ import { techStack } from '../data/skills';
 
 <section id="stack" class="mx-auto max-w-3xl px-5 sm:px-6 py-10 sm:py-12 border-t border-[var(--border-subtle)]">
   <div data-reveal>
-    <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)] mb-4">
-      Tools &amp; Stack
-    </h2>
+    <div class="flex items-baseline justify-between gap-4 mb-5">
+      <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+        Tools &amp; Stack
+      </h2>
+      <span class="font-mono text-xs text-[var(--text-muted)]">
+        what i use daily
+      </span>
+    </div>
 
-    <ul class="flex flex-wrap gap-2">
+    <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
       {
         techStack.map((tool) => (
-          <li class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] transition-colors">
-            {tool}
+          <li class="group flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)] px-3.5 py-2.5 transition-colors">
+            <span
+              class="inline-flex h-5 w-5 shrink-0 items-center justify-center"
+              style={`color: ${tool.color};`}
+              aria-hidden="true"
+              set:html={tool.svg}
+            />
+            <div class="min-w-0">
+              <span class="block text-sm font-medium text-[var(--text-primary)] truncate">
+                {tool.name}
+              </span>
+              <span class="block font-mono text-[10px] text-[var(--text-muted)]">
+                {tool.category}
+              </span>
+            </div>
           </li>
         ))
       }
