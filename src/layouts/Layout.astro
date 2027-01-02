@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import BackgroundSnake from '../components/BackgroundSnake.astro';
+import PageLoader from '../components/PageLoader.astro';
 
 interface Props {
   title?: string;
@@ -51,6 +52,7 @@ const {
     </noscript>
   </head>
   <body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased">
+    <PageLoader />
     <BackgroundSnake />
     <div class="relative z-10">
       <slot />
