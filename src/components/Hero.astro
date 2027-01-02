@@ -6,12 +6,28 @@ import { profile } from '../data/profile';
 
 <section id="top" class="mx-auto max-w-3xl px-5 sm:px-6 pt-10 sm:pt-14 pb-12 sm:pb-16">
   <div data-hero-stagger class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
-    <div class="h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <Image
-        src={portraitImg}
-        alt={profile.name}
-        class="h-full w-full object-cover object-top"
-      />
+    <div class="relative shrink-0 self-start">
+      <button
+        type="button"
+        id="portrait-tap-btn"
+        aria-label="Tap portrait for a fun note"
+        class="group relative block h-20 w-20 sm:h-24 sm:w-24 overflow-hidden rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent)] bg-[var(--bg-surface)] transition-all duration-200 active:scale-95 cursor-pointer"
+      >
+        <Image
+          src={portraitImg}
+          alt={profile.name}
+          id="portrait-img"
+          class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+        />
+      </button>
+
+      <span
+        id="portrait-tap-badge"
+        aria-live="polite"
+        class="mt-1.5 inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-muted)] select-none transition-colors"
+      >
+        tap tap
+      </span>
     </div>
 
     <div>
@@ -76,6 +92,36 @@ import { profile } from '../data/profile';
 </section>
 
 <script>
+  const TAP_STATES = [
+    { label: 'hey there 👋', filter: 'none', rotate: '-2deg' },
+    { label: 'probably fixing css', filter: 'grayscale(100%)', rotate: '2deg' },
+    { label: 'building nexus', filter: 'contrast(1.08)', rotate: '-1deg' },
+    { label: 'listening to music', filter: 'saturate(1.2)', rotate: '2deg' },
+    { label: 'tap tap', filter: 'none', rotate: '0deg' },
+  ];
+
+  function setupPortraitTap() {
+    const btn = document.getElementById('portrait-tap-btn');
+    const img = document.getElementById('portrait-img');
+    const badge = document.getElementById('portrait-tap-badge');
+    if (!btn || !img || !badge || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    let step = -1;
+
+    btn.addEventListener('click', () => {
+      step = (step + 1) % TAP_STATES.length;
+      const state = TAP_STATES[step];
+
+      badge.textContent = state.label;
+      badge.classList.toggle('text-[var(--accent)]', step !== TAP_STATES.length - 1);
+      badge.classList.toggle('text-[var(--text-muted)]', step === TAP_STATES.length - 1);
+
+      img.style.filter = state.filter;
+      btn.style.transform = `rotate(${state.rotate})`;
+    });
+  }
+
   function startIstClock() {
     const el = document.getElementById('ist-clock');
     if (!el) return;
@@ -130,9 +176,11 @@ import { profile } from '../data/profile';
     });
   }
 
+  setupPortraitTap();
   startIstClock();
   setupHeroCopy();
   document.addEventListener('astro:page-load', () => {
+    setupPortraitTap();
     startIstClock();
     setupHeroCopy();
   });
