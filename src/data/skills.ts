@@ -26,6 +26,7 @@ export const techStack: readonly SkillItem[] = [
   },
   {
     name: 'Astro',
+    docsUrl: 'https://docs.astro.build/',
     category: 'Frontend',
     color: '#F97316',
     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5 11.2 4.5h1.6l3.7 12"/><path d="M9 13h6"/><path d="M10.5 18.5c.8 1 2.2 1 3 0"/></svg>',
