@@ -58,6 +58,7 @@ export const techStack: readonly SkillItem[] = [
   },
   {
     name: 'CSS',
+    docsUrl: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
     category: 'Styling',
     color: '#2563EB',
     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5h15l-1.4 14.2L12 20.5l-6.1-2.8L4.5 3.5Z"/><path d="M8.5 8.5h7l-.5 5-3 1-3-1-.2-1.8"/></svg>',
