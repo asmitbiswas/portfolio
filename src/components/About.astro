@@ -1,105 +1,45 @@
 ---
-import { Image } from 'astro:assets';
-import portraitImg from '../assets/asmit-portrait.jpg';
 import { profile } from '../data/profile';
 import { techStack } from '../data/skills';
 ---
 
-<section id="about" class="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
-  <div data-reveal class="mb-10 sm:mb-14">
-    <p class="text-xs font-medium uppercase tracking-[0.14em] text-[#F95720] mb-3">
-      About &amp; Activity
-    </p>
-    <h2 class="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#EDEDEE]">
-      A bit about me.
+<section id="stack" class="mx-auto max-w-3xl px-5 sm:px-6 py-10 sm:py-12 border-t border-[var(--border-subtle)]">
+  <div data-reveal>
+    <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)] mb-4">
+      Tools &amp; Stack
     </h2>
+
+    <ul class="flex flex-wrap gap-2">
+      {
+        techStack.map((tool) => (
+          <li class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] transition-colors">
+            {tool}
+          </li>
+        ))
+      }
+    </ul>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-6 items-stretch">
-    <div
-      data-reveal
-      class="relative overflow-hidden rounded-3xl border border-[#EDEDEE]/8 bg-[#110F10] aspect-[4/5] lg:aspect-auto lg:min-h-[460px]"
-    >
-      <Image
-        src={portraitImg}
-        alt={profile.name}
-        class="h-full w-full object-cover object-top"
-      />
-      <div
-        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090809] via-[#090809]/20 to-transparent"
-        aria-hidden="true"
-      />
-      <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-        <div>
-          <p class="text-base font-semibold text-[#EDEDEE]">{profile.name}</p>
-          <p class="text-xs text-[#BBB2A8]">
-            {profile.location} · {profile.age} y/o
-          </p>
-        </div>
-        <span class="rounded-full border border-[#EDEDEE]/12 bg-[#110F10]/80 backdrop-blur-md px-3 py-1 text-xs text-[#EDEDEE]">
-          Developer
-        </span>
-      </div>
+  <div data-reveal class="mt-10 pt-10 border-t border-[var(--border-subtle)]">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+      <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+        GitHub Activity
+      </h2>
+      <span class="font-mono text-xs text-[var(--text-muted)]">
+        <span id="gh-total" class="text-[var(--text-primary)] font-medium tabular-nums">
+          {profile.fallbackContributions}
+        </span>{' '}
+        contributions
+      </span>
     </div>
 
-    <div class="flex flex-col gap-6">
-      <div
-        data-reveal
-        class="rounded-3xl border border-[#EDEDEE]/8 bg-[#110F10] p-6 sm:p-8 flex-1 flex flex-col justify-between"
-      >
-        <div>
-          <h3 class="text-lg font-semibold text-[#EDEDEE] mb-3">
-            Background &amp; Stack
-          </h3>
-          <p class="text-sm sm:text-base text-[#BBB2A8] leading-relaxed">
-            {profile.aboutBio}
-          </p>
-        </div>
-
-        <div class="mt-6 pt-6 border-t border-[#EDEDEE]/8">
-          <p class="text-xs uppercase tracking-[0.12em] text-[#7A726A] mb-3">
-            Tools I work with
-          </p>
-          <ul class="flex flex-wrap gap-2">
-            {
-              techStack.map((tool) => (
-                <li class="rounded-full border border-[#EDEDEE]/10 bg-[#181415] hover:border-[#F95720]/45 hover:bg-[#F95720]/10 px-3.5 py-1.5 text-xs font-medium text-[#EDEDEE]/90 transition-colors">
-                  {tool}
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-
-      <div
-        data-reveal
-        class="rounded-3xl border border-[#EDEDEE]/8 bg-[#110F10] p-6 sm:p-8"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <div>
-            <h3 class="text-lg font-semibold text-[#EDEDEE]">
-              GitHub Contributions
-            </h3>
-            <p class="text-xs text-[#7A726A]">@{profile.githubUser}</p>
-          </div>
-          <div class="text-right">
-            <span id="gh-total" class="text-xl font-semibold text-[#EDEDEE] tabular-nums">
-              {profile.fallbackContributions}
-            </span>
-            <span class="block text-[11px] text-[#7A726A]">contributions</span>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-[#EDEDEE]/8 bg-[#090809] p-4 overflow-x-auto">
-          <img
-            src={`https://ghchart.rshah.org/F95720/${profile.githubUser}`}
-            alt={`${profile.name} GitHub contribution graph`}
-            class="min-w-[540px] w-full h-auto opacity-90"
-            loading="lazy"
-          />
-        </div>
-      </div>
+    <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 overflow-x-auto">
+      <img
+        src={`https://ghchart.rshah.org/2563EB/${profile.githubUser}`}
+        alt={`${profile.name} GitHub contribution graph`}
+        class="min-w-[540px] w-full h-auto"
+        loading="lazy"
+      />
     </div>
   </div>
 </section>
