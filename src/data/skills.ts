@@ -11,6 +11,7 @@ export const techStack: readonly SkillItem[] = [
   {
     name: 'Next.js',
     docsUrl: 'https://nextjs.org/docs',
+    docsTitle: 'Open Next.js official docs',
     category: 'Frontend',
     color: 'currentColor',
     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 16V8l7.5 10"/><path d="M15 8v5"/></svg>',
