@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import BackgroundSnake from '../components/BackgroundSnake.astro';
 
 interface Props {
   title?: string;
@@ -49,7 +50,10 @@ const {
     <ClientRouter />
   </head>
   <body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased">
-    <slot />
+    <BackgroundSnake />
+    <div class="relative z-10">
+      <slot />
+    </div>
 
     <script>
       import Lenis from 'lenis';
