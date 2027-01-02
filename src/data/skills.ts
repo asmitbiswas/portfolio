@@ -43,6 +43,7 @@ export const techStack: readonly SkillItem[] = [
   {
     name: 'JavaScript',
     docsUrl: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+    docsTitle: 'Open MDN JavaScript docs',
     category: 'Language',
     color: '#CA8A04',
     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M11 11.5v4.2a1.5 1.5 0 0 1-2.6 1"/><path d="M17.2 12.2c-.5-.5-1.2-.7-1.9-.5-.7.2-1.2.7-1.1 1.4.1.7.7 1 1.5 1.3.8.3 1.5.6 1.5 1.4 0 .8-.7 1.4-1.6 1.4-.7 0-1.4-.2-1.9-.7"/></svg>',
