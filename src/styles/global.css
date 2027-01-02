@@ -126,19 +126,23 @@
   mask-image: linear-gradient(
     to right,
     #000 0%,
-    #000 calc(50% - 440px),
+    rgba(0, 0, 0, 0.75) 14%,
+    rgba(0, 0, 0, 0.22) calc(50% - 410px),
     transparent calc(50% - 340px),
     transparent calc(50% + 340px),
-    #000 calc(50% + 440px),
+    rgba(0, 0, 0, 0.22) calc(50% + 410px),
+    rgba(0, 0, 0, 0.75) 86%,
     #000 100%
   );
   -webkit-mask-image: linear-gradient(
     to right,
     #000 0%,
-    #000 calc(50% - 440px),
+    rgba(0, 0, 0, 0.75) 14%,
+    rgba(0, 0, 0, 0.22) calc(50% - 410px),
     transparent calc(50% - 340px),
     transparent calc(50% + 340px),
-    #000 calc(50% + 440px),
+    rgba(0, 0, 0, 0.22) calc(50% + 410px),
+    rgba(0, 0, 0, 0.75) 86%,
     #000 100%
   );
 }
