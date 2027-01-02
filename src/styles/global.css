@@ -123,7 +123,9 @@
 
 #bg-snake-canvas {
   contain: strict;
-  will-change: transform;
+  will-change: transform, opacity;
+  opacity: 0.52;
+  transition: opacity 350ms ease;
   mask-image: linear-gradient(
     to right,
     #000 0%,
@@ -146,6 +148,14 @@
     rgba(0, 0, 0, 0.75) 86%,
     #000 100%
   );
+}
+
+[data-theme="dark"] #bg-snake-canvas {
+  opacity: 0.25;
+}
+
+#bg-snake-canvas.is-boosted {
+  opacity: 0.85;
 }
 
 .loader-dots {
