@@ -7,8 +7,16 @@
 
 :root {
   --bg-base: #090809;
+  --bg-elevated: #110F10;
+  --bg-surface-2: #181415;
   --text-primary: #EDEDEE;
+  --text-secondary: #BBB2A8;
+  --text-muted: #7A726A;
   --accent-orange: #F95720;
+  --accent-red: #ED1A09;
+  --accent-crimson: #A10806;
+  --border-subtle: rgba(237, 237, 238, 0.08);
+  --border-warm: rgba(249, 87, 32, 0.28);
 }
 
 @layer base {
@@ -43,9 +51,53 @@
   }
 }
 
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(237, 237, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 237, 238, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 20%, transparent 80%);
+}
+
+.hero-glow {
+  background: radial-gradient(
+    ellipse 75% 55% at 50% 10%,
+    rgba(249, 87, 32, 0.32),
+    rgba(237, 26, 9, 0.16) 45%,
+    rgba(161, 8, 6, 0.06) 70%,
+    transparent 88%
+  );
+  animation: ambient-drift 12s ease-in-out infinite alternate;
+}
+
+.cta-glow {
+  background: radial-gradient(
+    circle at 82% 20%,
+    rgba(249, 87, 32, 0.28),
+    rgba(161, 8, 6, 0.16) 45%,
+    #110F10 85%
+  );
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 12px, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-glow {
+    animation: none;
   }
 
   *,

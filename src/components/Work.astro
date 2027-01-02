@@ -1,40 +1,98 @@
 ---
-import { projects } from "../data/projects";
+import { projects } from '../data/projects';
 ---
 
-<section id="work" class="max-w-xl mx-auto px-4 mb-8 sm:mb-10">
-  <h2 class="text-base sm:text-lg font-semibold text-[#EDEDEE] mb-4 flex items-center gap-1.5">
-    <span>Projects</span>
-    <span class="text-[#F95720]" aria-hidden="true">♯</span>
-  </h2>
+<section id="work" class="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+  <div data-reveal class="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-medium uppercase tracking-[0.14em] text-[#F95720] mb-3">
+        Selected Work
+      </p>
+      <h2 class="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#EDEDEE]">
+        Projects in progress.
+      </h2>
+    </div>
+    <p class="text-sm sm:text-base text-[#BBB2A8] max-w-sm">
+      Focused tools and interfaces I’m currently designing and engineering from scratch.
+    </p>
+  </div>
 
-  <div class="flex flex-col gap-3">
+  <div class="flex flex-col gap-6">
     {
-      projects.map((project) => (
+      projects.map((project, index) => (
         <article
           data-reveal
-          class="rounded-xl border border-[#EDEDEE]/10 bg-[#110F10] hover:border-[#F95720]/35 p-4 transition-colors"
+          class="group rounded-3xl border border-[#EDEDEE]/8 bg-[#110F10] hover:border-[#F95720]/35 transition-all duration-300 hover:-translate-y-1 p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6 lg:gap-10 items-center"
         >
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-semibold text-[#EDEDEE]">
-              {project.title}
-            </h3>
-            <span class="inline-flex items-center rounded-full border border-[#A59B53]/30 bg-[#A59B53]/10 px-2 py-0.5 text-[11px] font-medium text-[#A59B53] shrink-0">
-              {project.status}
-            </span>
+          <div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#EDEDEE]/8 bg-[#090809] p-5 sm:p-6 flex flex-col justify-between">
+            <div
+              class:list={[
+                'pointer-events-none absolute inset-0 opacity-80 transition-opacity duration-300 group-hover:opacity-100',
+                index === 0
+                  ? 'bg-[radial-gradient(circle_at_80%_20%,rgba(249,87,32,0.22),transparent_60%)]'
+                  : 'bg-[radial-gradient(circle_at_20%_80%,rgba(237,26,9,0.18),transparent_60%)]',
+              ]}
+              aria-hidden="true"
+            />
+
+            <div class="relative z-10 flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#EDEDEE]/15"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#EDEDEE]/15"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#EDEDEE]/15"></span>
+              </div>
+              <span class="text-[11px] font-medium tracking-wide uppercase text-[#7A726A]">
+                0{index + 1} / Preview
+              </span>
+            </div>
+
+            <div class="relative z-10 my-auto py-4">
+              <div class="rounded-xl border border-[#EDEDEE]/8 bg-[#110F10]/90 p-4 sm:p-5 backdrop-blur-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold tracking-tight text-[#EDEDEE]">
+                    {project.title}
+                  </span>
+                  <span class="h-1.5 w-12 rounded-full bg-[#F95720]/50"></span>
+                </div>
+                <div class="space-y-2">
+                  <div class="h-2 w-3/4 rounded-full bg-[#EDEDEE]/12"></div>
+                  <div class="h-2 w-1/2 rounded-full bg-[#EDEDEE]/8"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between text-[11px] text-[#7A726A]">
+              <span>{project.stack[0]}</span>
+              <span>In Development</span>
+            </div>
           </div>
 
-          <p class="text-xs sm:text-sm text-[#BBB2A8] mt-1.5 leading-relaxed">
-            {project.summary}
-          </p>
+          <div class="flex flex-col justify-between py-1">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-[#A59B53]/30 bg-[#A59B53]/10 px-3 py-1 text-xs font-medium text-[#A59B53] mb-5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#A59B53]" aria-hidden="true"></span>
+                {project.status}
+              </span>
 
-          <ul class="flex flex-wrap gap-1.5 mt-3" aria-label={`${project.title} tech stack`}>
-            {project.stack.map((tech) => (
-              <li class="text-[11px] px-2 py-0.5 rounded-md bg-[#181415] border border-[#EDEDEE]/8 text-[#BBB2A8]">
-                {tech}
-              </li>
-            ))}
-          </ul>
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#EDEDEE]">
+                {project.title}
+              </h3>
+
+              <p class="mt-3 text-sm sm:text-base text-[#BBB2A8] leading-relaxed">
+                {project.summary}
+              </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-[#EDEDEE]/8 flex flex-wrap items-center justify-between gap-4">
+              <ul class="flex flex-wrap gap-2" aria-label={`${project.title} tech stack`}>
+                {project.stack.map((tech) => (
+                  <li class="rounded-full border border-[#EDEDEE]/10 bg-[#181415] px-3 py-1 text-xs text-[#BBB2A8]">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </article>
       ))
     }

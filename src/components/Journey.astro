@@ -1,37 +1,58 @@
 ---
-import { journey } from "../data/journey";
+import { journey, journeySignOff } from '../data/journey';
 ---
 
-<section id="journey" class="max-w-xl mx-auto px-4 mb-8 sm:mb-10">
-  <h2 class="text-base sm:text-lg font-semibold text-[#EDEDEE] mb-4 flex items-center gap-1.5">
-    <span>Journey</span>
-    <span class="text-[#F95720]" aria-hidden="true">♯</span>
-  </h2>
+<section id="journey" class="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+  <div data-reveal class="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-medium uppercase tracking-[0.14em] text-[#F95720] mb-3">
+        Experience
+      </p>
+      <h2 class="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#EDEDEE]">
+        The journey so far.
+      </h2>
+    </div>
+    <span class="font-hand text-2xl sm:text-3xl text-[#BBB2A8]/85 select-none">
+      {journeySignOff}
+    </span>
+  </div>
 
-  <ol class="flex flex-col gap-4">
+  <ol class="grid grid-cols-1 md:grid-cols-3 gap-5">
     {
       journey.map((entry) => (
         <li
           data-reveal
           class:list={[
-            "border-l-2 pl-3.5 py-0.5",
-            entry.current ? "border-[#F95720]" : "border-[#EDEDEE]/12",
+            'rounded-3xl border p-6 sm:p-7 flex flex-col justify-between min-h-[190px] transition-colors',
+            entry.current
+              ? 'border-[#F95720]/35 bg-[#110F10] shadow-[0_0_40px_rgba(249,87,32,0.06)]'
+              : 'border-[#EDEDEE]/8 bg-[#110F10]',
           ]}
         >
-          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-            <h3 class="text-sm font-medium text-[#EDEDEE]">{entry.role}</h3>
+          <div class="flex items-center justify-between gap-2 mb-6">
             <span
               class:list={[
-                "text-xs tabular-nums shrink-0",
-                entry.current ? "text-[#F95720]" : "text-[#7A726A]",
+                'text-xs font-medium tabular-nums tracking-wide',
+                entry.current ? 'text-[#F95720]' : 'text-[#7A726A]',
               ]}
             >
               {entry.period}
             </span>
+            {entry.current && (
+              <span class="rounded-full border border-[#F95720]/30 bg-[#F95720]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#F95720]">
+                Present
+              </span>
+            )}
           </div>
-          <p class="text-xs sm:text-sm text-[#BBB2A8] mt-1">
-            {entry.description}
-          </p>
+
+          <div>
+            <h3 class="text-lg font-semibold text-[#EDEDEE] leading-snug">
+              {entry.role}
+            </h3>
+            <p class="mt-2 text-sm text-[#BBB2A8] leading-relaxed">
+              {entry.description}
+            </p>
+          </div>
         </li>
       ))
     }
