@@ -1,0 +1,60 @@
+<div
+  id="editorial-loader"
+  aria-hidden="true"
+  class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--bg-canvas)] loader-dots transition-[opacity,transform] duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+>
+  <div class="flex flex-col items-center text-center px-6">
+    <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)] mb-2">
+      asmit.dev
+    </span>
+
+    <p class="font-serif italic text-3xl sm:text-4xl text-[var(--text-primary)] tracking-tight">
+      Asmit Biswas
+    </p>
+
+    <div class="mt-5 h-[1px] w-36 overflow-hidden bg-[var(--border-subtle)]">
+      <div class="h-full w-full bg-[var(--accent)] loader-progress-bar"></div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var loader = document.getElementById('editorial-loader');
+    if (!loader) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      loader.remove();
+      return;
+    }
+
+    var minElapsed = false;
+    var domReady = document.readyState !== 'loading';
+
+    function dismiss() {
+      if (!minElapsed || !domReady || !loader || !loader.parentNode) return;
+      loader.style.opacity = '0';
+      loader.style.transform = 'translateY(-6px)';
+      loader.style.pointerEvents = 'none';
+      window.setTimeout(function () {
+        if (loader && loader.parentNode) loader.remove();
+      }, 400);
+    }
+
+    window.setTimeout(function () {
+      minElapsed = true;
+      dismiss();
+    }, 500);
+
+    if (!domReady) {
+      document.addEventListener(
+        'DOMContentLoaded',
+        function () {
+          domReady = true;
+          dismiss();
+        },
+        { once: true }
+      );
+    }
+  })();
+</script>
