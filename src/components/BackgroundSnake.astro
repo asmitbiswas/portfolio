@@ -1,7 +1,7 @@
 <canvas
   id="bg-snake-canvas"
   aria-hidden="true"
-  class="fixed inset-0 pointer-events-none z-0 opacity-25"
+  class="fixed inset-0 pointer-events-none z-0"
 ></canvas>
 
 <script is:inline>
@@ -20,15 +20,15 @@
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var LIGHT = {
-      empty: 'rgba(24, 24, 27, 0.035)',
+      empty: 'rgba(24, 24, 27, 0.075)',
       levels: [
-        'rgba(37, 99, 235, 0.14)',
         'rgba(37, 99, 235, 0.24)',
-        'rgba(37, 99, 235, 0.36)',
-        'rgba(37, 99, 235, 0.50)',
+        'rgba(37, 99, 235, 0.38)',
+        'rgba(37, 99, 235, 0.56)',
+        'rgba(37, 99, 235, 0.76)',
       ],
-      head: 'rgba(37, 99, 235, 0.72)',
-      body: 'rgba(37, 99, 235, 0.42)',
+      head: 'rgba(37, 99, 235, 0.94)',
+      body: 'rgba(37, 99, 235, 0.62)',
     };
 
     var DARK = {
@@ -269,6 +269,36 @@
     }).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
+    });
+
+    var boostTimer = 0;
+    document.addEventListener('click', function (e) {
+      if (document.documentElement.dataset.theme === 'dark') return;
+      var target = e.target;
+      if (target instanceof Element && target.closest('a, button, summary, input, textarea')) {
+        return;
+      }
+
+      canvas.classList.add('is-boosted');
+      if (boostTimer) window.clearTimeout(boostTimer);
+      boostTimer = window.setTimeout(function () {
+        canvas.classList.remove('is-boosted');
+      }, 1800);
+
+      var gx = Math.floor((e.clientX - offsetX) / STEP);
+      var gy = Math.floor((e.clientY - offsetY) / STEP);
+      if (gx >= 0 && gx < cols && gy >= 0 && gy < rows && !inCenter(e.clientX)) {
+        for (var dx = -1; dx <= 1; dx++) {
+          for (var dy = -1; dy <= 1; dy++) {
+            if (Math.abs(dx) + Math.abs(dy) <= 1) {
+              var nx = (gx + dx + cols) % cols;
+              var ny = (gy + dy + rows) % rows;
+              food.set(nx + ',' + ny, 4);
+            }
+          }
+        }
+        draw();
+      }
     });
   })();
 </script>
