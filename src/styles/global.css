@@ -123,8 +123,24 @@
 }
 
 #bg-snake-canvas {
-  mask-image: radial-gradient(ellipse 92% 85% at 50% 45%, #000 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 92% 85% at 50% 45%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(50% - 440px),
+    transparent calc(50% - 340px),
+    transparent calc(50% + 340px),
+    #000 calc(50% + 440px),
+    #000 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(50% - 440px),
+    transparent calc(50% - 340px),
+    transparent calc(50% + 340px),
+    #000 calc(50% + 440px),
+    #000 100%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
